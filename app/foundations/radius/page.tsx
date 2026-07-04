@@ -51,11 +51,11 @@ export default function RadiusPage() {
               }}
             >
               {(() => {
-                const W = 120, H = 64, r = displayRadius, col = "#C04010";
+                const W = 120, H = 64, r = displayRadius, col = "#4338ca";
                 return (
                   <svg width="100%" height="64" viewBox={`0 0 ${W} ${H}`}>
                     <rect x="1" y="1" width={W-2} height={H-2} rx={r} ry={r}
-                      fill="rgba(232,83,26,0.06)" stroke="rgba(232,83,26,0.2)" strokeWidth="1" />
+                      fill="rgba(99,102,241,0.06)" stroke="rgba(99,102,241,0.2)" strokeWidth="1" />
                     {token.px !== 9999 && (() => {
                       const a = 10; // fixed arm length on each side
                       return <>

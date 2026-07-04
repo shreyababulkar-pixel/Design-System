@@ -105,21 +105,22 @@ export default function SpacingPage() {
           );
 
           return (
-            <DevWrapper
-              key={token.name}
-              token={{
-                cssVar: `--${token.name}`,
-                value: `${token.px}px`,
-                extra: [
-                  { label: "rem",    value: `${(token.px / 16).toFixed(3).replace(/\.?0+$/, "")}rem` },
-                  { label: "css",    value: `padding: var(--${token.name})` },
-                  { label: "tw",     value: `p-[var(--${token.name})]` },
-                  { label: "tw-gap", value: `gap-[var(--${token.name})]` },
-                ],
-              }}
-            >
-              {row}
-            </DevWrapper>
+            <div key={token.name} style={{ display: "block" }}>
+              <DevWrapper
+                token={{
+                  cssVar: `--${token.name}`,
+                  value: `${token.px}px`,
+                  extra: [
+                    { label: "rem",    value: `${(token.px / 16).toFixed(3).replace(/\.?0+$/, "")}rem` },
+                    { label: "css",    value: `padding: var(--${token.name})` },
+                    { label: "tw",     value: `p-[var(--${token.name})]` },
+                    { label: "tw-gap", value: `gap-[var(--${token.name})]` },
+                  ],
+                }}
+              >
+                {row}
+              </DevWrapper>
+            </div>
           );
         })}
       </div>

@@ -10,6 +10,9 @@ import { CopyToast } from "@/components/CopyToast";
 export const metadata: Metadata = {
   title: "Design System",
   description: "Design system documentation and playground",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

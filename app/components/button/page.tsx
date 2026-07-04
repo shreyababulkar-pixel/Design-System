@@ -9,8 +9,10 @@ import { BgToggle } from "@/components/BgToggle";
 function IPlus({ s = 13 }: { s?: number }) {
   return <svg width={s} height={s} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M8 3v10M3 8h10"/></svg>;
 }
-function IArrow({ s = 13 }: { s?: number }) {
-  return <svg width={s} height={s} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>;
+function IArrow({ s = 13, dir = "right" }: { s?: number; dir?: "left" | "right" }) {
+  return dir === "left"
+    ? <svg width={s} height={s} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13 8H3M7 12l-4-4 4-4"/></svg>
+    : <svg width={s} height={s} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>;
 }
 function ITrash({ s = 13 }: { s?: number }) {
   return <svg width={s} height={s} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9h8l1-9"/></svg>;
@@ -34,117 +36,117 @@ const DEFS: Record<VariantKey, {
   tokenValue: string;
 }> = {
   primary:     { label: "Primary",
-    default:  { background: "#E8531A", color: "#fff" },
-    hover:    { background: "#D44A14", color: "#fff" },
-    focused:  { background: "#E8531A", color: "#fff", outline: "2px solid #E8531A", outlineOffset: "2px" },
-    clicked:  { background: "#C04010", color: "#fff" },
-    disabled: { background: "#2a2a2a", color: "#555", cursor: "not-allowed" },
-    tokenCssVar: "--accent", tokenValue: "#E8531A" },
+    default:  { background: "#6366f1", color: "#fff" },
+    hover:    { background: "#4f46e5", color: "#fff" },
+    focused:  { background: "#6366f1", color: "#fff", outline: "2px solid #6366f1", outlineOffset: "2px" },
+    clicked:  { background: "#4338ca", color: "#fff" },
+    disabled: { background: "#2a2a2a", color: "#888", cursor: "not-allowed" },
+    tokenCssVar: "--accent", tokenValue: "#6366f1" },
   secondary:   { label: "Secondary",
-    default:  { background: "transparent", color: "#E8531A", border: "1px solid #E8531A" },
-    hover:    { background: "rgba(232,83,26,0.08)", color: "#E8531A", border: "1px solid #E8531A" },
-    focused:  { background: "transparent", color: "#E8531A", border: "1px solid #E8531A", outline: "2px solid #E8531A", outlineOffset: "2px" },
-    clicked:  { background: "rgba(232,83,26,0.15)", color: "#D44A14", border: "1px solid #D44A14" },
+    default:  { background: "transparent", color: "#6366f1", border: "1px solid #6366f1" },
+    hover:    { background: "rgba(99,102,241,0.08)", color: "#6366f1", border: "1px solid #6366f1" },
+    focused:  { background: "transparent", color: "#6366f1", border: "1px solid #6366f1", outline: "2px solid #6366f1", outlineOffset: "2px" },
+    clicked:  { background: "rgba(99,102,241,0.15)", color: "#4f46e5", border: "1px solid #4f46e5" },
     disabled: { background: "transparent", color: "#555", border: "1px solid #333", cursor: "not-allowed" },
-    tokenCssVar: "--btn-secondary-border", tokenValue: "#E8531A" },
+    tokenCssVar: "--btn-secondary-border", tokenValue: "#6366f1" },
   ghost:       { label: "Ghost",
     default:  { background: "transparent", color: "#888", border: "1px solid #2a2a2a" },
     hover:    { background: "rgba(255,255,255,0.04)", color: "#ddd", border: "1px solid #2a2a2a" },
-    focused:  { background: "transparent", color: "#888", border: "1px solid #2a2a2a", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "transparent", color: "#888", border: "1px solid #2a2a2a", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "rgba(255,255,255,0.07)", color: "#ddd", border: "1px solid #3a3a3a" },
     disabled: { background: "transparent", color: "#333", border: "1px solid #1f1f1f", cursor: "not-allowed" },
     tokenCssVar: "--btn-ghost-border", tokenValue: "#2a2a2a" },
   destructive: { label: "Destructive",
     default:  { background: "#2a0a0a", color: "#f87171", border: "1px solid #4a1515" },
     hover:    { background: "#3f0f0f", color: "#fca5a5", border: "1px solid #7f1d1d" },
-    focused:  { background: "#2a0a0a", color: "#f87171", border: "1px solid #4a1515", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "#2a0a0a", color: "#f87171", border: "1px solid #4a1515", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "#5a1a1a", color: "#fecaca", border: "1px solid #7f1d1d" },
-    disabled: { background: "#2a2a2a", color: "#555", cursor: "not-allowed" },
+    disabled: { background: "#2a2a2a", color: "#888", cursor: "not-allowed" },
     tokenCssVar: "--btn-destructive-bg", tokenValue: "#2a0a0a" },
   pastel:      { label: "Pastel",
-    default:  { background: "rgba(232,83,26,0.12)", color: "#D44A14" },
-    hover:    { background: "rgba(232,83,26,0.18)", color: "#D44A14" },
-    focused:  { background: "rgba(232,83,26,0.12)", color: "#D44A14", outline: "2px solid #E8531A", outlineOffset: "2px" },
-    clicked:  { background: "rgba(232,83,26,0.24)", color: "#C04010" },
-    disabled: { background: "#2a2a2a", color: "#555", cursor: "not-allowed" },
-    tokenCssVar: "--accent-subtle", tokenValue: "rgba(232,83,26,0.12)" },
+    default:  { background: "rgba(99,102,241,0.12)", color: "#4f46e5" },
+    hover:    { background: "rgba(99,102,241,0.18)", color: "#4f46e5" },
+    focused:  { background: "rgba(99,102,241,0.12)", color: "#4f46e5", outline: "2px solid #6366f1", outlineOffset: "2px" },
+    clicked:  { background: "rgba(99,102,241,0.24)", color: "#4338ca" },
+    disabled: { background: "#2a2a2a", color: "#888", cursor: "not-allowed" },
+    tokenCssVar: "--accent-subtle", tokenValue: "rgba(99,102,241,0.12)" },
   success:     { label: "Success",
     default:  { background: "rgba(16,185,129,0.12)", color: "#047857" },
     hover:    { background: "rgba(16,185,129,0.18)", color: "#047857" },
-    focused:  { background: "rgba(16,185,129,0.12)", color: "#047857", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "rgba(16,185,129,0.12)", color: "#047857", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "rgba(16,185,129,0.24)", color: "#065F46" },
-    disabled: { background: "#2a2a2a", color: "#555", cursor: "not-allowed" },
+    disabled: { background: "#2a2a2a", color: "#888", cursor: "not-allowed" },
     tokenCssVar: "--btn-success-bg", tokenValue: "rgba(16,185,129,0.12)" },
   warning:     { label: "Warning",
     default:  { background: "rgba(245,158,11,0.12)", color: "#B45309" },
     hover:    { background: "rgba(245,158,11,0.18)", color: "#B45309" },
-    focused:  { background: "rgba(245,158,11,0.12)", color: "#B45309", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "rgba(245,158,11,0.12)", color: "#B45309", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "rgba(245,158,11,0.24)", color: "#92400E" },
-    disabled: { background: "#2a2a2a", color: "#555", cursor: "not-allowed" },
+    disabled: { background: "#2a2a2a", color: "#888", cursor: "not-allowed" },
     tokenCssVar: "--btn-warning-bg", tokenValue: "rgba(245,158,11,0.12)" },
 };
 
 const DEFS_LIGHT: typeof DEFS = {
   primary:     { label: "Primary",
-    default:  { background: "#E8531A", color: "#fff" },
-    hover:    { background: "#D44A14", color: "#fff" },
-    focused:  { background: "#E8531A", color: "#fff", outline: "2px solid #E8531A", outlineOffset: "2px" },
-    clicked:  { background: "#C04010", color: "#fff" },
+    default:  { background: "#6366f1", color: "#fff" },
+    hover:    { background: "#4f46e5", color: "#fff" },
+    focused:  { background: "#6366f1", color: "#fff", outline: "2px solid #6366f1", outlineOffset: "2px" },
+    clicked:  { background: "#4338ca", color: "#fff" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
-    tokenCssVar: "--accent", tokenValue: "#E8531A" },
+    tokenCssVar: "--accent", tokenValue: "#6366f1" },
   secondary:   { label: "Secondary",
-    default:  { background: "transparent", color: "#E8531A", border: "1px solid #E8531A" },
-    hover:    { background: "rgba(232,83,26,0.06)", color: "#E8531A", border: "1px solid #E8531A" },
-    focused:  { background: "transparent", color: "#E8531A", border: "1px solid #E8531A", outline: "2px solid #E8531A", outlineOffset: "2px" },
-    clicked:  { background: "rgba(232,83,26,0.12)", color: "#D44A14", border: "1px solid #D44A14" },
+    default:  { background: "transparent", color: "#6366f1", border: "1px solid #6366f1" },
+    hover:    { background: "rgba(99,102,241,0.06)", color: "#6366f1", border: "1px solid #6366f1" },
+    focused:  { background: "transparent", color: "#6366f1", border: "1px solid #6366f1", outline: "2px solid #6366f1", outlineOffset: "2px" },
+    clicked:  { background: "rgba(99,102,241,0.12)", color: "#4f46e5", border: "1px solid #4f46e5" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
-    tokenCssVar: "--btn-secondary-border", tokenValue: "#E8531A" },
+    tokenCssVar: "--btn-secondary-border", tokenValue: "#6366f1" },
   ghost:       { label: "Ghost",
     default:  { background: "transparent", color: "#555", border: "1px solid #e5e7eb" },
     hover:    { background: "rgba(0,0,0,0.04)", color: "#111", border: "1px solid #d1d5db" },
-    focused:  { background: "transparent", color: "#555", border: "1px solid #e5e7eb", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "transparent", color: "#555", border: "1px solid #e5e7eb", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "rgba(0,0,0,0.07)", color: "#111", border: "1px solid #d1d5db" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
     tokenCssVar: "--btn-ghost-border", tokenValue: "#e5e7eb" },
   destructive: { label: "Destructive",
     default:  { background: "#ef4444", color: "#fff" },
     hover:    { background: "#dc2626", color: "#fff" },
-    focused:  { background: "#ef4444", color: "#fff", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "#ef4444", color: "#fff", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "#b91c1c", color: "#fff" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
     tokenCssVar: "--btn-destructive-bg", tokenValue: "#ef4444" },
   pastel:      { label: "Pastel",
-    default:  { background: "rgba(232,83,26,0.1)", color: "#D44A14" },
-    hover:    { background: "rgba(232,83,26,0.16)", color: "#D44A14" },
-    focused:  { background: "rgba(232,83,26,0.1)", color: "#D44A14", outline: "2px solid #E8531A", outlineOffset: "2px" },
-    clicked:  { background: "rgba(232,83,26,0.22)", color: "#C04010" },
+    default:  { background: "rgba(99,102,241,0.1)", color: "#4f46e5" },
+    hover:    { background: "rgba(99,102,241,0.16)", color: "#4f46e5" },
+    focused:  { background: "rgba(99,102,241,0.1)", color: "#4f46e5", outline: "2px solid #6366f1", outlineOffset: "2px" },
+    clicked:  { background: "rgba(99,102,241,0.22)", color: "#4338ca" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
-    tokenCssVar: "--accent-subtle", tokenValue: "rgba(232,83,26,0.1)" },
+    tokenCssVar: "--accent-subtle", tokenValue: "rgba(99,102,241,0.1)" },
   success:     { label: "Success",
     default:  { background: "rgba(16,185,129,0.1)", color: "#047857" },
     hover:    { background: "rgba(16,185,129,0.16)", color: "#047857" },
-    focused:  { background: "rgba(16,185,129,0.1)", color: "#047857", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "rgba(16,185,129,0.1)", color: "#047857", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "rgba(16,185,129,0.22)", color: "#065F46" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
     tokenCssVar: "--btn-success-bg", tokenValue: "rgba(16,185,129,0.1)" },
   warning:     { label: "Warning",
     default:  { background: "rgba(245,158,11,0.1)", color: "#B45309" },
     hover:    { background: "rgba(245,158,11,0.16)", color: "#B45309" },
-    focused:  { background: "rgba(245,158,11,0.1)", color: "#B45309", outline: "2px solid #E8531A", outlineOffset: "2px" },
+    focused:  { background: "rgba(245,158,11,0.1)", color: "#B45309", outline: "2px solid #6366f1", outlineOffset: "2px" },
     clicked:  { background: "rgba(245,158,11,0.22)", color: "#92400E" },
     disabled: { background: "#e5e7eb", color: "#9ca3af", cursor: "not-allowed" },
     tokenCssVar: "--btn-warning-bg", tokenValue: "rgba(245,158,11,0.1)" },
 };
 
 const SIZE_STYLES: Record<SizeKey, { padding: string; fontSize: number; borderRadius: number }> = {
-  sm: { padding: "6px 12px",  fontSize: 12, borderRadius: 7 },
-  md: { padding: "8px 14px",  fontSize: 13, borderRadius: 8 },
-  lg: { padding: "10px 18px", fontSize: 14, borderRadius: 9 },
+  sm: { padding: "6px 12px",  fontSize: 12, borderRadius: 9999 },
+  md: { padding: "8px 16px",  fontSize: 13, borderRadius: 9999 },
+  lg: { padding: "10px 18px", fontSize: 14, borderRadius: 9999 },
 };
 
 const BASE: React.CSSProperties = {
   display: "inline-flex", alignItems: "center", justifyContent: "center",
-  gap: 6, fontFamily: '"Satoshi", -apple-system, sans-serif', fontWeight: 500,
+  gap: 8, fontFamily: '"Satoshi", -apple-system, sans-serif', fontWeight: 500,
   border: "none", whiteSpace: "nowrap", cursor: "pointer",
 };
 
@@ -154,8 +156,9 @@ function Chip({ label, active, onClick }: { label: string; active: boolean; onCl
     <button onClick={onClick} style={{
       height: 26, padding: "0 10px", borderRadius: 6, border: "none",
       background: active ? "var(--bg-elevated)" : "transparent",
-      color: active ? "var(--text-primary)" : "var(--text-tertiary)",
+      color: "#ffffff",
       fontSize: 12, fontWeight: active ? 500 : 400,
+      opacity: active ? 1 : 0.6,
       cursor: "pointer", fontFamily: '"Satoshi", sans-serif',
       transition: "all 0.1s",
     }}>{label}</button>
@@ -199,27 +202,29 @@ function RawBtn({ variantKey, size, iconPos, stateOverride, label, darkMode = tr
   const isDisabled = stateOverride === "disabled";
   const s = stateOverride ? def[stateOverride] : (def[hs] ?? def.default);
 
-  const icon = iconPos !== "none" ? <IArrow /> : null;
+  const icon = iconPos !== "none" ? <IArrow dir={iconPos === "left" ? "left" : "right"} /> : null;
 
   const btnEl = (
     <button
-      disabled={isDisabled}
       onMouseEnter={() => !isDisabled && !stateOverride && setHs("hover")}
       onMouseLeave={() => !isDisabled && !stateOverride && setHs("default")}
       onFocus={() => { if (!isDisabled && !stateOverride && !mouseDownRef.current) setHs("focused"); }}
       onBlur={() => !isDisabled && !stateOverride && setHs("default")}
       onMouseDown={() => { mouseDownRef.current = true; if (!isDisabled && !stateOverride) setHs("clicked"); }}
       onMouseUp={() => { mouseDownRef.current = false; if (!isDisabled && !stateOverride) setHs("hover"); }}
-      style={{ ...BASE, ...sz, ...s, transition: "all 0.12s" }}
+      style={{
+        ...BASE, ...sz, ...s,
+        transition: "background 0.12s, border-color 0.12s, color 0.12s, transform 0.1s, box-shadow 0.1s",
+        transform: hs === "clicked" && !stateOverride ? "scale(0.95)" : hs === "hover" && !stateOverride ? "scale(1.02)" : "scale(1)",
+      }}
     >
       {iconPos === "left" && icon}
-      {label ?? "Button label"}
+      <span>{label ?? "Button label"}</span>
       {iconPos === "right" && icon}
     </button>
   );
 
-  // Wrap disabled in a div so clicks still reach DevWrapper
-  const btn = isDisabled ? <div style={{ display: "inline-flex" }}>{btnEl}</div> : btnEl;
+  const btn = btnEl;
 
   const stateProps = stateOverride
     ? Object.entries(def[stateOverride] as Record<string, unknown>).map(([k, v]) => ({ label: k, value: String(v) }))
@@ -227,10 +232,11 @@ function RawBtn({ variantKey, size, iconPos, stateOverride, label, darkMode = tr
 
   const layoutProps = [
     { label: "display",          value: "flex" },
+    { label: "flex-direction",   value: "row" },
     { label: "padding",          value: `${sz.padding}` },
     { label: "justify-content",  value: "center" },
     { label: "align-items",      value: "center" },
-    { label: "gap",              value: "6px" },
+    { label: "gap",              value: "8px" },
     { label: "border-radius",    value: `${sz.borderRadius}px` },
   ];
 
@@ -238,7 +244,7 @@ function RawBtn({ variantKey, size, iconPos, stateOverride, label, darkMode = tr
     <DevWrapper noInspect={noInspect} token={{
       cssVar: def.tokenCssVar,
       value: stateOverride ? `${def.label} · ${stateOverride}` : def.tokenValue,
-      extra: [...layoutProps, ...stateProps],
+      extra: [{ label: "__previewBg", value: darkMode ? "#111" : "#fff" }, ...layoutProps, ...stateProps],
       states: (["default","hover","focused","clicked","disabled"] as StateKey[]).map((sk) => ({
         label: sk.charAt(0).toUpperCase() + sk.slice(1),
         props: Object.entries(def[sk] as Record<string, unknown>).map(([k, v]) => ({ key: k, value: String(v) })),
@@ -253,7 +259,6 @@ const PROPS_TABLE = [
   { prop: "size",     type: '"sm" | "md" | "lg"', default: '"md"',     desc: "Height and padding scale" },
   { prop: "icon",     type: '"none" | "left" | "right"', default: '"none"', desc: "Icon position relative to label" },
   { prop: "disabled", type: "boolean",            default: "false",    desc: "Prevents interaction, reduces opacity" },
-  { prop: "loading",  type: "boolean",            default: "false",    desc: "Shows spinner, disables click" },
   { prop: "onClick",  type: "() => void",         default: "—",        desc: "Click handler" },
   { prop: "style",    type: "CSSProperties",      default: "—",        desc: "Override styles (e.g. full width)" },
 ];
@@ -265,9 +270,9 @@ export default function ButtonPage() {
   const [size, setSize]       = useState<SizeKey>("md");
   const [iconPos, setIconPos] = useState<IconPos>("none");
   const [state, setState]     = useState<StateKey | "live">("live");
-  const [darkBg, setDarkBg]   = useState(false);
+  const [darkBg, setDarkBg]   = useState(true);
   const [statesSize, setStatesSize] = useState<SizeKey>("md");
-  const [statesIcon, setStatesIcon] = useState<IconPos>("none");
+  const [statesIcon, setStatesIcon] = useState<IconPos>("left");
 
   const variants   = Object.keys(DEFS) as VariantKey[];
   const sizes      = ["sm", "md"] as SizeKey[];
@@ -279,10 +284,17 @@ export default function ButtonPage() {
 
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
-        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-tertiary)", marginBottom: 8 }}>Components</p>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-          <h1 style={{ fontSize: 28, fontWeight: 700, color: "var(--text-primary)" }}>Button</h1>
-          <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 8px", borderRadius: 20, background: "rgba(16,185,129,0.1)", color: "#34d399", border: "1px solid rgba(16,185,129,0.2)" }}>Stable</span>
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 8 }}>
+          <div>
+            <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-tertiary)", marginBottom: 8 }}>Components</p>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <h1 style={{ fontSize: 28, fontWeight: 700, color: "var(--text-primary)" }}>Button</h1>
+              <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 8px", borderRadius: 20, background: "rgba(16,185,129,0.1)", color: "#34d399", border: "1px solid rgba(16,185,129,0.2)" }}>Stable</span>
+            </div>
+          </div>
+          <div style={{ paddingTop: 4 }}>
+            <BgToggle dark={darkBg} onChange={setDarkBg} />
+          </div>
         </div>
         <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.7 }}>
           Buttons trigger actions and navigate users through flows. Choose the variant based on action importance.
@@ -309,9 +321,6 @@ export default function ButtonPage() {
           <span style={{ width: 1, height: 16, background: "var(--border)", flexShrink: 0 }} />
           <div style={{ display: "flex", gap: 1, background: "var(--bg-base)", borderRadius: 8, padding: 3, border: "1px solid var(--border)" }}>
             {iconOpts.map(o => <Chip key={o} label={o} active={iconPos === o} onClick={() => setIconPos(o as IconPos)} />)}
-          </div>
-          <div style={{ marginLeft: "auto" }}>
-            <BgToggle dark={darkBg} onChange={setDarkBg} />
           </div>
         </div>
 
@@ -347,7 +356,7 @@ export default function ButtonPage() {
           <div style={{ display: "grid", gridTemplateColumns: "100px repeat(4, 1fr)", padding: "10px 24px", borderBottom: `1px solid ${darkBg ? "#2a2a2a" : "#e5e7eb"}` }}>
             <span />
             {(["Default","Hover","Clicked","Disabled"]).map(sk => (
-              <span key={sk} style={{ fontSize: 11, color: darkBg ? "var(--text-tertiary)" : "#999", textAlign: "center" }}>{sk}</span>
+              <span key={sk} style={{ fontSize: 11, color: darkBg ? "#ffffff" : "#111", textAlign: "center" }}>{sk}</span>
             ))}
           </div>
           {variants.map((vk, i) => (

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --accent:        #E8531A;
+  --accent:        #6366f1;
   --accent-subtle: rgba(232, 83, 26, 0.12);
   --sidebar-width: 220px;
 }

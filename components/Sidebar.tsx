@@ -19,8 +19,31 @@ const nav: NavSection[] = [
   {
     title: "Components",
     items: [
-      { label: "Button", href: "/components/button" },
-      { label: "Input",  href: "/components/input"  },
+      { label: "Accordion",   href: "/components/accordion"   },
+      { label: "Alert",       href: "/components/alert"       },
+      { label: "Avatar",      href: "/components/avatar"      },
+      { label: "Badge",       href: "/components/badge"       },
+      { label: "Breadcrumb",  href: "/components/breadcrumb"  },
+      { label: "Button",      href: "/components/button"      },
+      { label: "Card",        href: "/components/card"        },
+      { label: "Checkbox",    href: "/components/checkbox"    },
+      { label: "Drawer",      href: "/components/drawer"      },
+      { label: "Input",       href: "/components/input"       },
+      { label: "Modal",       href: "/components/modal"       },
+      { label: "Pagination",  href: "/components/pagination"  },
+      { label: "Progress",    href: "/components/progress"    },
+      { label: "Radio",       href: "/components/radio"       },
+      { label: "Select",      href: "/components/select"      },
+      { label: "Skeleton",    href: "/components/skeleton"    },
+      { label: "Slider",      href: "/components/slider"      },
+      { label: "Spinner",     href: "/components/spinner"     },
+      { label: "Table",       href: "/components/table"       },
+      { label: "Tabs",        href: "/components/tabs"        },
+      { label: "Tag",         href: "/components/tag"         },
+      { label: "Textarea",    href: "/components/textarea"    },
+      { label: "Toast",       href: "/components/toast"       },
+      { label: "Toggle",      href: "/components/toggle"      },
+      { label: "Tooltip",     href: "/components/tooltip"     },
     ],
   },
 ];
@@ -44,7 +67,6 @@ export default function Sidebar() {
       <div
         style={{
           background: "var(--bg-surface)",
-          border: "1px solid var(--border)",
           borderRadius: 12,
           display: "flex",
           flexDirection: "column",
@@ -73,9 +95,9 @@ export default function Sidebar() {
         </div>
 
         {/* Nav items */}
-        <nav style={{ padding: "12px 8px 0", overflowY: "auto", flex: 1 }}>
+        <nav style={{ padding: "20px 8px 0", overflowY: "auto", flex: 1 }}>
           {nav.map((section, si) => (
-            <div key={section.title} style={{ marginBottom: si < nav.length - 1 ? 20 : 0 }}>
+            <div key={section.title} style={{ marginBottom: si < nav.length - 1 ? 28 : 0 }}>
               <p
                 style={{
                   fontSize: 10,
@@ -84,7 +106,7 @@ export default function Sidebar() {
                   textTransform: "uppercase",
                   color: "var(--text-tertiary)",
                   padding: "0 10px",
-                  marginBottom: 4,
+                  marginBottom: 6,
                 }}
               >
                 {section.title}

@@ -4,9 +4,9 @@
     {
       "name": "ds-app",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "3002"],
-      "port": 3002,
-      "autoPort": false
+      "runtimeArgs": ["run", "dev"],
+      "autoPort": true,
+      "healthCheckPath": "/foundations/colors"
     }
   ]
 }

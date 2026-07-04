@@ -10,7 +10,7 @@ export function BgToggle({ dark, onChange }: { dark: boolean; onChange: (v: bool
         onClick={() => onChange(!dark)}
         style={{
           width: 40, height: 22, borderRadius: 11,
-          background: dark ? "#E8531A" : "#9ca3af",
+          background: dark ? "#6366f1" : "#9ca3af",
           border: "none", cursor: "pointer", position: "relative",
           transition: "background 0.2s", outline: "none",
           flexShrink: 0,
